@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashen Vale — a tiny survival game</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13'>🔥</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="800"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="vitals">
+      <div class="bar-row"><span class="bar-label">Health</span>
+        <div class="bar"><div id="hp-fill" class="fill hp"></div></div>
+        <span id="hp-num" class="bar-num">100</span></div>
+      <div class="bar-row"><span class="bar-label">Hunger</span>
+        <div class="bar"><div id="food-fill" class="fill food"></div></div>
+        <span id="food-num" class="bar-num">100</span></div>
+      <div id="clock"><span id="day-label">Day 1</span> <span id="time-label">Morning</span>
+        <span id="score-label">Score 0</span></div>
+    </div>
+
+    <div id="hotbar"></div>
+
+    <div id="craft-panel">
+      <div class="craft-title">Craft &amp; Use</div>
+      <div id="craft-list"></div>
+      <div class="craft-hint">WASD move &middot; mouse aim, click attack &middot; E gather &middot; 1-5 craft/use &middot; H eat berry</div>
+    </div>
+
+    <div id="toast"></div>
+    <div id="objective">Survive. Gather wood, stone and berries. Build a campfire before nightfall — the wolves come out after dark.</div>
+  </div>
+
+  <div id="menu" class="overlay">
+    <div class="panel">
+      <h1>Ashen Vale</h1>
+      <p class="tagline">A tiny survival game. One warden, one valley, and the long night.</p>
+      <p>Gather <b>wood</b>, <b>stone</b>, <b>berries</b> and <b>fibre</b>. Craft a <b>campfire</b> before dark,
+      cook what you find, and keep the wolves at bay with your spear. Each dawn survived is a point of pride.</p>
+      <ul class="keys">
+        <li><b>WASD / arrows</b> — move</li>
+        <li><b>Mouse + click</b> — aim &amp; spear attack</li>
+        <li><b>E</b> — gather / chop / mine nearby</li>
+        <li><b>1–5</b> — craft or use an item</li>
+        <li><b>H</b> — eat a berry</li>
+      </ul>
+      <button id="start-btn">Enter the Vale</button>
+      <p class="fine">An original game, drawn and written for make.fun. No network, no accounts, no tracking.</p>
+    </div>
+  </div>
+
+  <div id="gameover" class="overlay hidden">
+    <div class="panel">
+      <h1 id="dead-title">The Vale claims another</h1>
+      <p id="dead-text">You survived 0 days.</p>
+      <p id="dead-score">Score 0</p>
+      <button id="again-btn">Try again (R)</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>

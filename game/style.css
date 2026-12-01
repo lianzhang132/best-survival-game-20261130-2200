@@ -1,0 +1,72 @@
+/* Ashen Vale — HUD and overlay styling. Parchment, bark and ember. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #14100c; overflow: hidden; }
+body { font-family: Georgia, 'Times New Roman', serif; color: #f3e7cf; }
+#stage { position: relative; width: 100vw; height: 100vh; }
+#game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; image-rendering: auto; }
+
+.hidden { display: none !important; }
+#hud { position: absolute; inset: 0; pointer-events: none; }
+
+#vitals { position: absolute; top: 14px; left: 14px; width: 300px;
+  background: rgba(20, 14, 8, 0.72); border: 1px solid #6b5233; border-radius: 8px;
+  padding: 10px 12px; }
+.bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.bar-label { width: 52px; font-size: 13px; letter-spacing: 0.04em; color: #e8d5a8; }
+.bar { flex: 1; height: 14px; background: #241a10; border: 1px solid #57432a; border-radius: 7px; overflow: hidden; }
+.fill { height: 100%; transition: width 0.25s ease; }
+.fill.hp { background: linear-gradient(180deg, #e2574c, #a52a20); }
+.fill.food { background: linear-gradient(180deg, #e8a83c, #b57718); }
+.bar-num { width: 30px; text-align: right; font-size: 13px; color: #f3e7cf; }
+#clock { display: flex; gap: 14px; font-size: 14px; color: #e8d5a8; margin-top: 4px; }
+#clock span { white-space: nowrap; }
+#day-label { font-weight: bold; color: #ffd98a; }
+
+#hotbar { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: flex; gap: 8px; }
+.slot { width: 64px; background: rgba(20, 14, 8, 0.78); border: 1px solid #6b5233; border-radius: 8px;
+  padding: 6px 4px 5px; text-align: center; }
+.slot .icon { font-size: 22px; line-height: 1.1; }
+.slot .name { font-size: 11px; color: #d9c48f; margin-top: 2px; }
+.slot .count { font-size: 15px; font-weight: bold; color: #fff2d0; }
+.slot.empty { opacity: 0.45; }
+
+#craft-panel { position: absolute; right: 14px; top: 14px; width: 248px;
+  background: rgba(20, 14, 8, 0.72); border: 1px solid #6b5233; border-radius: 8px; padding: 10px 12px; }
+.craft-title { font-size: 14px; font-weight: bold; color: #ffd98a; margin-bottom: 6px; letter-spacing: 0.05em; }
+.craft-item { display: flex; justify-content: space-between; align-items: center; gap: 6px;
+  font-size: 13px; padding: 4px 2px; border-bottom: 1px solid rgba(107, 82, 51, 0.4); }
+.craft-item:last-child { border-bottom: none; }
+.craft-item .key { display: inline-block; min-width: 18px; text-align: center;
+  background: #3a2c17; border: 1px solid #8a6f45; border-radius: 4px; padding: 0 4px; margin-right: 4px;
+  font-size: 12px; color: #ffd98a; }
+.craft-item .cost { color: #cbb37e; font-size: 12px; }
+.craft-item.cant { opacity: 0.45; }
+.craft-hint { margin-top: 8px; font-size: 11px; line-height: 1.5; color: #bfae87; }
+
+#toast { position: absolute; left: 50%; top: 72px; transform: translateX(-50%);
+  background: rgba(20, 14, 8, 0.8); border: 1px solid #6b5233; border-radius: 6px;
+  padding: 6px 14px; font-size: 14px; color: #ffe9b0; opacity: 0; transition: opacity 0.3s; }
+#toast.show { opacity: 1; }
+#objective { position: absolute; left: 14px; bottom: 14px; max-width: 330px; font-size: 13px;
+  line-height: 1.5; color: #e8d5a8; background: rgba(20, 14, 8, 0.6);
+  border-left: 3px solid #c98a2e; border-radius: 0 6px 6px 0; padding: 8px 10px; }
+
+.overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(10, 7, 4, 0.72); }
+.panel { width: 560px; max-width: 92vw; background: #241a10; border: 1px solid #8a6f45;
+  border-radius: 12px; padding: 28px 32px; text-align: center;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6); }
+.panel h1 { font-size: 42px; letter-spacing: 0.06em; color: #ffb347; margin-bottom: 8px;
+  text-shadow: 0 2px 0 #5a1f08, 0 0 24px rgba(255, 140, 40, 0.35); }
+.panel .tagline { font-style: italic; color: #d9c48f; margin-bottom: 14px; }
+.panel p { font-size: 15px; line-height: 1.6; color: #efe3c2; margin-bottom: 12px; }
+.panel .keys { list-style: none; text-align: left; margin: 0 auto 16px; width: fit-content;
+  font-size: 14px; line-height: 1.9; color: #e8d5a8; }
+.panel .keys b { color: #ffd98a; }
+.panel button { font-family: inherit; font-size: 18px; font-weight: bold; letter-spacing: 0.05em;
+  color: #1d1206; background: linear-gradient(180deg, #ffc65e, #d98a1f); border: none;
+  border-radius: 8px; padding: 12px 28px; cursor: pointer; }
+.panel button:hover { filter: brightness(1.1); }
+.panel .fine { font-size: 12px; color: #a68f66; margin-top: 14px; margin-bottom: 0; }
+#dead-score { font-size: 20px; font-weight: bold; color: #ffd98a; }

@@ -1,0 +1,4 @@
+# Ashen Vale — local build outputs and tooling, never committed.
+out/
+node_modules/
+.DS_Store
